@@ -1,0 +1,263 @@
+@model StudentRegistrationSystem.Models.Student
+@{
+    ViewData["Title"] = "Update Student - " + Model.FullName;
+    var departments = ViewBag.Departments as List<string> ?? new List<string>();
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-md-11">
+        <!-- Breadcrumb Navigation -->
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Students</a></li>
+                <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none">@Model.FullName</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Update Information</li>
+            </ol>
+        </nav>
+
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <!-- Header -->
+            <div class="card-header bg-success text-white py-3 px-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-0 fw-bold">
+                            <i class="bi bi-pencil-square me-2"></i>Update Student Information
+                        </h4>
+                        <small class="text-white-50">Editing record for @Model.FullName (@Model.StudentId)</small>
+                    </div>
+                    <span class="badge bg-white text-success fw-semibold px-3 py-2">
+                        Requirement 4: Update
+                    </span>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="card-body p-4 p-md-5">
+                <form asp-action="Edit" asp-route-id="@Model.Id" method="post" id="studentEditForm" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm" role="alert"></div>
+
+                    <!-- Academic Identification -->
+                    <div class="mb-4">
+                        <h6 class="text-success fw-bold text-uppercase small border-bottom pb-2 mb-3">
+                            <i class="bi bi-card-heading me-1"></i> Academic Identification
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="StudentId" class="form-label fw-semibold text-secondary small">
+                                    Student ID / Roll Number <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-hash"></i></span>
+                                    <input asp-for="StudentId" class="form-control" required />
+                                </div>
+                                <span asp-validation-for="StudentId" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Department" class="form-label fw-semibold text-secondary small">
+                                    Department / Course <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-building"></i></span>
+                                    <select asp-for="Department" class="form-select" required>
+                                        <option value="">-- Select Department --</option>
+                                        @foreach (var dept in departments)
+                                        {
+                                            <option value="@dept">@dept</option>
+                                        }
+                                    </select>
+                                </div>
+                                <span asp-validation-for="Department" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="mb-4">
+                        <h6 class="text-success fw-bold text-uppercase small border-bottom pb-2 mb-3">
+                            <i class="bi bi-person me-1"></i> Personal Details
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="FirstName" class="form-label fw-semibold text-secondary small">
+                                    First Name <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                    <input asp-for="FirstName" class="form-control" required />
+                                </div>
+                                <span asp-validation-for="FirstName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="LastName" class="form-label fw-semibold text-secondary small">
+                                    Last Name <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                    <input asp-for="LastName" class="form-control" required />
+                                </div>
+                                <span asp-validation-for="LastName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DateOfBirth" class="form-label fw-semibold text-secondary small">
+                                    Date of Birth <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-calendar-event"></i></span>
+                                    <input asp-for="DateOfBirth" type="date" class="form-control" value="@Model.DateOfBirth.ToString("yyyy-MM-dd")" required />
+                                </div>
+                                <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Gender" class="form-label fw-semibold text-secondary small">
+                                    Gender <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-gender-ambiguous"></i></span>
+                                    <select asp-for="Gender" class="form-select" required>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="Gender" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact & Enrollment -->
+                    <div class="mb-4">
+                        <h6 class="text-success fw-bold text-uppercase small border-bottom pb-2 mb-3">
+                            <i class="bi bi-telephone me-1"></i> Contact &amp; Enrollment
+                        </h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-semibold text-secondary small">
+                                    Email Address <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                    <input asp-for="Email" type="email" class="form-control" required />
+                                </div>
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PhoneNumber" class="form-label fw-semibold text-secondary small">
+                                    Phone Number <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-telephone"></i></span>
+                                    <input asp-for="PhoneNumber" class="form-control" required />
+                                </div>
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="EnrollmentDate" class="form-label fw-semibold text-secondary small">
+                                    Enrollment Date <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-calendar-check"></i></span>
+                                    <input asp-for="EnrollmentDate" type="date" class="form-control" value="@Model.EnrollmentDate.ToString("yyyy-MM-dd")" required />
+                                </div>
+                                <span asp-validation-for="EnrollmentDate" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Status" class="form-label fw-semibold text-secondary small">
+                                    Status <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-shield-check"></i></span>
+                                    <select asp-for="Status" class="form-select" required>
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                        <option value="Graduated">Graduated</option>
+                                    </select>
+                                </div>
+                                <span asp-validation-for="Status" class="text-danger small"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Address" class="form-label fw-semibold text-secondary small">
+                                    Residential Address
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="bi bi-geo-alt"></i></span>
+                                    <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+                                </div>
+                                <span asp-validation-for="Address" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Action Buttons: Update, Clear Fields (Requirement 6), Reset to Original, Cancel -->
+                    <div class="pt-3 border-top d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                        <div class="d-flex flex-wrap gap-2">
+                            <!-- Update Button -->
+                            <button type="submit" class="btn btn-success btn-lg px-4 shadow-sm fw-semibold">
+                                <i class="bi bi-check2-circle me-1"></i> Update Information
+                            </button>
+
+                            <!-- Requirement 6: Clear input fields -->
+                            <button type="button" id="btnClearEditForm" class="btn btn-warning btn-lg px-3 shadow-sm fw-semibold text-dark" title="Clear all input fields">
+                                <i class="bi bi-eraser-fill me-1"></i> Clear Fields
+                            </button>
+
+                            <!-- Reset to Original Values -->
+                            <button type="reset" class="btn btn-outline-secondary btn-lg px-3" title="Restore original loaded values">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i> Restore Values
+                            </button>
+                        </div>
+
+                        <!-- Cancel -->
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                            <i class="bi bi-arrow-left me-1"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Requirement 6: Clear input fields on edit form
+        document.getElementById('btnClearEditForm').addEventListener('click', function () {
+            const form = document.getElementById('studentEditForm');
+
+            // Clear text, email, tel, textarea
+            form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach(input => {
+                input.value = '';
+            });
+
+            // Clear date fields
+            form.querySelectorAll('input[type="date"]').forEach(input => {
+                input.value = '';
+            });
+
+            // Reset select dropdowns
+            form.querySelectorAll('select').forEach(select => {
+                select.selectedIndex = 0;
+            });
+
+            // Clear validation errors
+            form.querySelectorAll('.text-danger').forEach(span => {
+                if (span.classList.contains('field-validation-error')) {
+                    span.innerText = '';
+                    span.classList.remove('field-validation-error');
+                    span.classList.add('field-validation-valid');
+                }
+            });
+            form.querySelectorAll('.input-validation-error').forEach(input => {
+                input.classList.remove('input-validation-error');
+            });
+
+            const firstInput = form.querySelector('input:not([type="hidden"])');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        });
+    </script>
+}

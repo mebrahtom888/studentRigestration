@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "pmbjl11p3Tk=",
+  "success": true,
+  "projectFilePath": "/home/mebrie/studentRigestrationSystem/backend/StudentRegistrationSystem.csproj",
+  "expectedPackageFiles": [
+    "/home/mebrie/.nuget/packages/dnsclient/1.6.1/dnsclient.1.6.1.nupkg.sha512",
+    "/home/mebrie/.nuget/packages/mongodb.bson/3.14.1/mongodb.bson.3.14.1.nupkg.sha512",
+    "/home/mebrie/.nuget/packages/mongodb.driver/3.14.1/mongodb.driver.3.14.1.nupkg.sha512",
+    "/home/mebrie/.nuget/packages/sharpcompress/0.48.1/sharpcompress.0.48.1.nupkg.sha512",
+    "/home/mebrie/.nuget/packages/snappier/1.3.1/snappier.1.3.1.nupkg.sha512",
+    "/home/mebrie/.nuget/packages/zstdsharp.port/0.7.3/zstdsharp.port.0.7.3.nupkg.sha512"
+  ],
+  "logs": []
+}
