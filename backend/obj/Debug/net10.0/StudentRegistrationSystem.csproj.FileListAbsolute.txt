@@ -25,3 +25,4 @@
 /home/mebrie/studentRigestrationSystem/backend/obj/Debug/net10.0/StudentRegistrationSystem.pdb
 /home/mebrie/studentRigestrationSystem/backend/obj/Debug/net10.0/StudentRegistrationSystem.genruntimeconfig.cache
 /home/mebrie/studentRigestrationSystem/backend/obj/Debug/net10.0/ref/StudentRegistrationSystem.dll
+/home/mebrie/studentRigestrationSystem/backend/obj/Debug/net10.0/StudentRegistrationSystem.sourcelink.json
