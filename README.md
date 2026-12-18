@@ -83,6 +83,23 @@ run.bat         # Windows
 
 The script starts MongoDB if it isn't already running, builds the app, and serves it at **http://localhost:5280** (Ctrl+C to stop).
 
+**Expected output (Linux / macOS):**
+
+```text
+[ok]    MongoDB already running on port 27017
+[info] Building and starting the Student Registration System...
+       Now listening on: http://localhost:5280
+```
+
+If everything is already up, the script simply reports it:
+
+```text
+[ok]    MongoDB already running on port 27017
+[ok]    Application already running -> http://localhost:5280
+```
+
+> Works on **Linux, macOS** (`run.sh`) and **Windows** (`run.bat`).
+
 ### Manual start
 
 #### 1. Start MongoDB
