@@ -8,7 +8,10 @@ namespace StudentRegistrationSystem.Models
         public string? SelectedStatus { get; set; }
         public List<string> AvailableDepartments { get; set; } = new();
 
-        public int TotalStudents => Students.Count;
-        public int ActiveStudentsCount => Students.Count(s => s.Status == "Active");
+        // Unfiltered totals for the statistics cards (not affected by search/filters)
+        public int TotalRegistered { get; set; }
+        public int ActiveRegistered { get; set; }
+
+        public bool HasAnyStudents => TotalRegistered > 0;
     }
 }

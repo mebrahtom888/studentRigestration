@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Microsoft.Extensions.Options;
 using MongoDB.Bson;
 using MongoDB.Driver;
@@ -40,7 +41,9 @@ namespace StudentRegistrationSystem.Services
             // Search filter across StudentId, FirstName, LastName, Email, Department
             if (!string.IsNullOrWhiteSpace(searchTerm))
             {
-                var cleanTerm = searchTerm.Trim();
+                // Escape user input so characters like (, [, +, . are treated
+                // as literal text instead of regular expression syntax (prevents 500s).
+                var cleanTerm = Regex.Escape(searchTerm.Trim());
                 var regex = new BsonRegularExpression(cleanTerm, "i");
 
                 var searchFilter = filterBuilder.Or(
@@ -90,7 +93,7 @@ namespace StudentRegistrationSystem.Services
                 return null;
             }
 
-            var filter = Builders<Student>.Filter.Regex(s => s.StudentId, new BsonRegularExpression($"^{studentId.Trim()}$", "i"));
+            var filter = Builders<Student>.Filter.Regex(s => s.StudentId, new BsonRegularExpression($"^{Regex.Escape(studentId.Trim())}$", "i"));
             return await _studentsCollection.Find(filter).FirstOrDefaultAsync();
         }
 
@@ -144,7 +147,7 @@ namespace StudentRegistrationSystem.Services
             }
 
             var filterBuilder = Builders<Student>.Filter;
-            var filter = filterBuilder.Regex(s => s.StudentId, new BsonRegularExpression($"^{studentId.Trim()}$", "i"));
+            var filter = filterBuilder.Regex(s => s.StudentId, new BsonRegularExpression($"^{Regex.Escape(studentId.Trim())}$", "i"));
 
             if (!string.IsNullOrEmpty(currentMongoId))
             {
@@ -153,6 +156,32 @@ namespace StudentRegistrationSystem.Services
 
             var count = await _studentsCollection.CountDocumentsAsync(filter);
             return count > 0;
+        }
+
+        public async Task<bool> IsEmailTakenAsync(string email, string? currentMongoId = null)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                return false;
+            }
+
+            var filterBuilder = Builders<Student>.Filter;
+            var filter = filterBuilder.Regex(s => s.Email, new BsonRegularExpression($"^{Regex.Escape(email.Trim())}$", "i"));
+
+            if (!string.IsNullOrEmpty(currentMongoId))
+            {
+                filter = filterBuilder.And(filter, filterBuilder.Ne(s => s.Id, currentMongoId));
+            }
+
+            var count = await _studentsCollection.CountDocumentsAsync(filter);
+            return count > 0;
+        }
+
+        public async Task<(int Total, int Active)> GetStatisticsAsync()
+        {
+            var total = await _studentsCollection.CountDocumentsAsync(Builders<Student>.Filter.Empty);
+            var active = await _studentsCollection.CountDocumentsAsync(Builders<Student>.Filter.Eq(s => s.Status, "Active"));
+            return ((int)total, (int)active);
         }
 
         public async Task<List<string>> GetAllDepartmentsAsync()

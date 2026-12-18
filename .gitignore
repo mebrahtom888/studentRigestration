@@ -1,0 +1,17 @@
+# Build output
+backend/bin/
+backend/obj/
+
+# MongoDB database files and logs
+backend/data/
+
+# IDE / editor files
+.vs/
+.vscode/
+*.user
+*.suo
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db

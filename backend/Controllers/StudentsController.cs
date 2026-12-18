@@ -22,6 +22,7 @@ namespace StudentRegistrationSystem.Controllers
         {
             var students = await _studentService.GetAllStudentsAsync(searchTerm, department, status);
             var departments = await _studentService.GetAllDepartmentsAsync();
+            var stats = await _studentService.GetStatisticsAsync();
 
             var viewModel = new StudentIndexViewModel
             {
@@ -29,7 +30,9 @@ namespace StudentRegistrationSystem.Controllers
                 SearchTerm = searchTerm,
                 SelectedDepartment = department,
                 SelectedStatus = status,
-                AvailableDepartments = departments
+                AvailableDepartments = departments,
+                TotalRegistered = stats.Total,
+                ActiveRegistered = stats.Active
             };
 
             return View(viewModel);
@@ -81,6 +84,15 @@ namespace StudentRegistrationSystem.Controllers
                 if (await _studentService.IsStudentIdTakenAsync(student.StudentId))
                 {
                     ModelState.AddModelError("StudentId", $"A student with ID '{student.StudentId}' already exists.");
+                }
+            }
+
+            // Check if email is already registered
+            if (!string.IsNullOrWhiteSpace(student.Email))
+            {
+                if (await _studentService.IsEmailTakenAsync(student.Email))
+                {
+                    ModelState.AddModelError("Email", $"A student with email '{student.Email}' is already registered.");
                 }
             }
 
@@ -140,6 +152,14 @@ namespace StudentRegistrationSystem.Controllers
                 if (await _studentService.IsStudentIdTakenAsync(student.StudentId, id))
                 {
                     ModelState.AddModelError("StudentId", $"A student with ID '{student.StudentId}' already exists.");
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(student.Email))
+            {
+                if (await _studentService.IsEmailTakenAsync(student.Email, id))
+                {
+                    ModelState.AddModelError("Email", $"A student with email '{student.Email}' is already registered.");
                 }
             }
 

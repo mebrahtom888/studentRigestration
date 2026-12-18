@@ -11,6 +11,8 @@ namespace StudentRegistrationSystem.Services
         Task<bool> UpdateStudentAsync(string id, Student student);
         Task<bool> DeleteStudentAsync(string id);
         Task<bool> IsStudentIdTakenAsync(string studentId, string? currentMongoId = null);
+        Task<bool> IsEmailTakenAsync(string email, string? currentMongoId = null);
+        Task<(int Total, int Active)> GetStatisticsAsync();
         Task<List<string>> GetAllDepartmentsAsync();
     }
 }
